@@ -1,0 +1,12 @@
+name: runner-probe2
+on:
+  workflow_dispatch:
+jobs:
+  mac15intel:
+    runs-on: macos-15-intel
+    steps:
+      - run: sw_vers; ls -d /Applications/Xcode*.app
+  mac14:
+    runs-on: macos-14
+    steps:
+      - run: sw_vers; ls -d /Applications/Xcode*.app
