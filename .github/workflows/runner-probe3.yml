@@ -1,0 +1,16 @@
+name: runner-probe3
+on:
+  workflow_dispatch:
+jobs:
+  mac26large:
+    runs-on: macos-26-large
+    steps:
+      - run: sw_vers; ls -d /Applications/Xcode*.app
+  mac15large:
+    runs-on: macos-15-large
+    steps:
+      - run: sw_vers; ls -d /Applications/Xcode*.app
+  maclatest:
+    runs-on: macos-latest
+    steps:
+      - run: sw_vers; ls -d /Applications/Xcode*.app
