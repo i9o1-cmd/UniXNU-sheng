@@ -1,0 +1,29 @@
+name: runner probe4
+on:
+  workflow_dispatch:
+jobs:
+  mac26intel:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    steps:
+      - run: echo GOT-macos-26-intel; xcodebuild -version; uname -m
+  mac15intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - run: echo GOT-macos-15-intel; xcodebuild -version; uname -m
+  mac26:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - run: echo GOT-macos-26; xcodebuild -version; uname -m
+  mac15:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - run: echo GOT-macos-15; xcodebuild -version; uname -m
+  maclatest:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - run: echo GOT-macos-latest; xcodebuild -version; uname -m
