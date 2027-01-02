@@ -51,7 +51,7 @@ jobs:
 
   images:
     if: ${{ !inputs.export_build_inputs }}
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 360
     env:
       UNIXNU_IPSW_JOBS: 16
@@ -197,9 +197,47 @@ jobs:
             device/drivers/Ath12kWifi/deps
             device/.cache/firmware
 
+      - name: Restore Homebrew toolchain
+        id: brew-tools-cache
+        uses: actions/cache/restore@v4
+        with:
+          key: sheng-intel-brew-tools-v1-${{ runner.os }}
+          path: |
+            /usr/local/Cellar
+            /usr/local/opt
+            /usr/local/bin
+            /usr/local/sbin
+            /usr/local/lib
+            /usr/local/include
+            /usr/local/share
+            /usr/local/Frameworks
+            /usr/local/etc
+            ${{ env.HOME }}/.cargo
+
       - name: Install build tools
+        if: steps.brew-tools-cache.outputs.cache-hit != 'true'
         run: |
           brew install dtc llvm lld cmake mtools ninja bison pkgconf rustup unifdef openssl@3 zstd blacktop/tap/ipsw glslang
+
+      - name: Save Homebrew toolchain
+        if: steps.brew-tools-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ steps.brew-tools-cache.outputs.cache-primary-key }}
+          path: |
+            /usr/local/Cellar
+            /usr/local/opt
+            /usr/local/bin
+            /usr/local/sbin
+            /usr/local/lib
+            /usr/local/include
+            /usr/local/share
+            /usr/local/Frameworks
+            /usr/local/etc
+            ${{ env.HOME }}/.cargo
+
+      - name: Configure build toolchain
+        run: |
           LLVM_PREFIX=$(brew --prefix llvm)
           LLD_PREFIX=$(brew --prefix lld)
           BISON_PREFIX=$(brew --prefix bison)
