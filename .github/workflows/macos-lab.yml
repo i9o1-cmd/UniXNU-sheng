@@ -212,7 +212,7 @@ jobs:
             /usr/local/share
             /usr/local/Frameworks
             /usr/local/etc
-            ${{ env.HOME }}/.cargo
+            /Users/runner/.cargo
 
       - name: Install build tools
         if: steps.brew-tools-cache.outputs.cache-hit != 'true'
@@ -234,7 +234,7 @@ jobs:
             /usr/local/share
             /usr/local/Frameworks
             /usr/local/etc
-            ${{ env.HOME }}/.cargo
+            /Users/runner/.cargo
 
       - name: Configure build toolchain
         run: |
